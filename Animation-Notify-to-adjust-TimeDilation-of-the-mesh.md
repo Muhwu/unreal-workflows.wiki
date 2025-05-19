@@ -1,4 +1,12 @@
-# TimeDilation.h
+# Description
+
+This description maintains a list per Mesh instance to avoid issues with multiple AnimNotifyStates using the same notify state instance. As per my understanding on 2025-05-19, the AnimNotifyStates are instanced **per animation asset**. This means that multiple actors using the same state can lead into unexpected results.
+
+Notice that this does not currently reliably handle overlapping time dilation tracks and should not be used as such. Improvement ideas are welcome!
+
+# C++
+
+## TimeDilation.h
 ```cpp
 #pragma once
 
@@ -43,7 +51,7 @@ protected:
 };
 ```
 
-# TimeDilation.cpp
+## TimeDilation.cpp
 ```cpp
 #include "TimeDilation.h"
 
